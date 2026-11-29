@@ -65,6 +65,7 @@ Turbo Stream과 Action Cable은 빠른 갱신 수단이지 authoritative state�
 - 문자열 변경 시 locale 반영 여부를 확인한다.
 - 기존 public behavior와 HTML/Turbo 응답을 함부로 바꾸지 않는다.
 - 코드 변경으로 기준 문서의 현재 상태가 달라지면 관련 문서만 함께 갱신한다.
+- Poll, PollSession과 전교투표 상태·집계 서비스의 계약을 변경할 때는 `script/school_election_*.sh`와 운영 절차의 호환성도 함께 확인한다.
 
 ## 변경 승인
 
