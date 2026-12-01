@@ -3,9 +3,17 @@
          data-testid="poll-session-printable-results">
   <header class="space-y-2">
     <h2 class="text-2xl font-semibold text-stone-900"><%= @poll_session.poll.title %> 투표 결과</h2>
-    <p class="text-lg font-semibold text-stone-700">
-      <%= @poll_session.classroom_name_snapshot %> · <%= vote_date %> 시행
-    </p>
+    <div class="poll-session-result-print-details">
+      <p class="poll-session-result-print-metadata text-lg font-semibold text-stone-700">
+        <span><%= @poll_session.classroom_name_snapshot %></span>
+        <span class="poll-session-result-print-separator">·</span>
+        <span><%= vote_date %> 시행</span>
+      </p>
+      <div class="poll-session-result-print-signatures">
+        <span>교사 <span>(인)</span></span>
+        <span>선거관리위원 <span>(인)</span></span>
+      </div>
+    </div>
   </header>
 
   <dl class="grid gap-2 text-sm sm:grid-cols-3">
