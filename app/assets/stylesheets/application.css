@@ -32,24 +32,65 @@
 .result-progress-option::-moz-progress-bar { background: #10b981; }
 .result-progress-abstention::-moz-progress-bar { background: #78716c; }
 
-@media print {
-  body * { visibility: hidden; }
+.poll-session-result-print-signatures { display: none; }
 
-  .poll-session-result-print-area,
-  .poll-session-result-print-area *,
-  .school-poll-result-print-area,
-  .school-poll-result-print-area * { visibility: visible; }
+@media print {
+  /* Remove branches outside the printable results so they cannot create pages. */
+  :is(body, body *):has(.poll-session-result-print-area, .school-poll-result-print-area) > :not(
+    .poll-session-result-print-area,
+    .school-poll-result-print-area,
+    :has(.poll-session-result-print-area, .school-poll-result-print-area)
+  ) {
+    display: none !important;
+  }
+
+  :is(body, body *):has(.poll-session-result-print-area, .school-poll-result-print-area) {
+    display: block;
+    height: auto;
+    margin: 0;
+    max-height: none;
+    max-width: none;
+    min-height: 0;
+    padding: 0;
+  }
 
   .poll-session-result-print-area,
   .school-poll-result-print-area {
     background: #fff !important;
     border-color: #000 !important;
     font-size: 12px !important;
-    left: 0;
+    margin: 0 !important;
     padding: 10mm !important;
-    position: absolute;
-    top: 0;
-    width: 100%;
+  }
+
+  .poll-session-result-print-details {
+    align-items: center;
+    break-inside: avoid;
+    display: flex;
+    gap: 4mm;
+    justify-content: space-between;
+    overflow-wrap: anywhere;
+  }
+
+  .poll-session-result-print-metadata > span {
+    display: block;
+  }
+
+  .poll-session-result-print-metadata > .poll-session-result-print-separator {
+    display: none;
+  }
+
+  .poll-session-result-print-signatures {
+    align-items: center;
+    display: flex;
+    gap: 6mm;
+    min-height: 12mm;
+  }
+
+  .poll-session-result-print-signatures > span {
+    display: flex;
+    gap: 26mm;
+    white-space: nowrap;
   }
 
   .poll-session-result-print-contests,
@@ -66,7 +107,4 @@
     grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     row-gap: 3px !important;
   }
-
-  .poll-session-result-print-button,
-  .school-poll-result-print-button { display: none !important; }
 }
